@@ -40,8 +40,9 @@ kotlin {
             implementation(libs.navigation.compose)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor)
-
+            implementation(compose.materialIconsExtended)
             implementation(libs.compose.runtime)
+            implementation(compose.components.resources)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
             implementation(libs.compose.ui)

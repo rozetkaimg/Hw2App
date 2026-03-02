@@ -14,18 +14,18 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
-import coil3.network.ktor3.KtorNetworkFetcherFactory
+
+
 import coil3.request.crossfade
 import com.rozetka.hw_2app.screens.LoginScreen
 import com.rozetka.hw_2app.screens.WelcomeScreen
-
 
 @Composable
 fun App() {
     setSingletonImageLoaderFactory { context ->
         ImageLoader.Builder(context)
             .components {
-                add(KtorNetworkFetcherFactory())
+
             }
             .crossfade(true)
             .build()
@@ -39,8 +39,7 @@ fun App() {
                 navController = navController,
                 startDestination = "welcome_screen",
                 modifier = Modifier
-                    .fillMaxSize()
-                    .safeContentPadding(),
+                    .fillMaxSize(),
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Left,
@@ -70,7 +69,18 @@ fun App() {
                     WelcomeScreen(navController = navController)
                 }
                 composable("login_screen") {
-                    LoginScreen()
+                    LoginScreen(
+                        onNavigateToMain = {
+                            navController.navigate("main_screen") {
+                                popUpTo(navController.graph.id) {
+                                    inclusive = true
+                                }
+                            }
+                        }
+                    )
+                }
+                composable("main_screen") {
+                    MainScreen()
                 }
             }
         }
